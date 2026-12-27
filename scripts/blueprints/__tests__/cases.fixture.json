@@ -1,0 +1,1675 @@
+{
+ "features": [
+  {
+   "id": "019e68517c95c5447bff125b8a91c73f",
+   "internalName": "RangerStyleTwoWeaponSelection2",
+   "path": "Classes/Ranger/RangerStyles/RangerStyleTwoWeaponSelection2.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintFeatureSelection",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "selection": {
+    "features": [
+     "ac8aaf29054f5b74eb18f2af950e752d"
+    ],
+    "ignorePrerequisites": true,
+    "exceptWhiteListed": false,
+    "mode": "Default",
+    "group": "None",
+    "group2": "None",
+    "obligatory": false
+   }
+  },
+  {
+   "id": "02f3049806dbf62459259ea8cae8f715",
+   "internalName": "WizardProgression",
+   "path": "Classes/Wizard/WizardProgression.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintProgression",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "progression": {
+    "levels": [],
+    "classes": [
+     {
+      "id": "ba34257984f4c41408ce1dc2004e342e",
+      "additionalLevel": 0
+     }
+    ],
+    "archetypes": []
+   }
+  },
+  {
+   "id": "062b215705430ad47b7174c1e75d285e",
+   "internalName": "WarpriestProgression",
+   "path": "Classes/Warpriest/WarpriestProgression.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintProgression",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": false,
+   "classLevelRules": [],
+   "statRules": [],
+   "progression": {
+    "levels": [
+     {
+      "level": 3,
+      "features": [
+       "303fd456ddb14437946e344bad9a893b",
+       "2e134d80fef14a44aae9c087215c15af"
+      ]
+     },
+     {
+      "level": 6,
+      "features": [
+       "303fd456ddb14437946e344bad9a893b"
+      ]
+     },
+     {
+      "level": 9,
+      "features": [
+       "303fd456ddb14437946e344bad9a893b"
+      ]
+     },
+     {
+      "level": 12,
+      "features": [
+       "303fd456ddb14437946e344bad9a893b"
+      ]
+     },
+     {
+      "level": 15,
+      "features": [
+       "303fd456ddb14437946e344bad9a893b"
+      ]
+     },
+     {
+      "level": 18,
+      "features": [
+       "303fd456ddb14437946e344bad9a893b"
+      ]
+     }
+    ],
+    "classes": [
+     {
+      "id": "30b5e47d47a0e37438cc5a80c96cfb99",
+      "additionalLevel": 0
+     }
+    ],
+    "archetypes": []
+   }
+  },
+  {
+   "id": "0f15c6f70d8fb2b49aa6cc24239cc5fa",
+   "internalName": "ImprovedTrip",
+   "path": "Feats/Maneuvers/Trip/ImprovedTrip.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [
+    {
+     "type": "PrerequisiteFeature",
+     "group": "Any",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "feature": "4c44724ffa8844f4d9bedb5bb27d144a"
+    },
+    {
+     "type": "PrerequisiteStatValue",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "stat": "Intelligence",
+     "value": 13
+    },
+    {
+     "type": "PrerequisiteFeature",
+     "group": "Any",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "feature": "ff14cb2bfab1c0547be66d8aaa7e4ada"
+    }
+   ],
+   "type": "BlueprintFeature",
+   "groups": [
+    "CombatFeat",
+    "Feat"
+   ],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": []
+  },
+  {
+   "id": "1b912721a7e075d4f9cfe8dafa39414c",
+   "internalName": "MagusProgression",
+   "path": "Classes/Magus/MagusProgression.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintProgression",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "progression": {
+    "levels": [
+     {
+      "level": 5,
+      "features": [
+       "66befe7b24c42dd458952e3c47c93563"
+      ]
+     },
+     {
+      "level": 10,
+      "features": [
+       "2b636b9e8dd7df94cbd372c52237eebf"
+      ]
+     },
+     {
+      "level": 11,
+      "features": [
+       "66befe7b24c42dd458952e3c47c93563"
+      ]
+     },
+     {
+      "level": 17,
+      "features": [
+       "66befe7b24c42dd458952e3c47c93563"
+      ]
+     }
+    ],
+    "classes": [
+     {
+      "id": "45a4607686d96a1498891b3286121780",
+      "additionalLevel": 0
+     }
+    ],
+    "archetypes": []
+   }
+  },
+  {
+   "id": "1e1f627d26ad36f43bbd26cc2bf8ac7e",
+   "internalName": "WeaponFocus",
+   "path": "Feats/WeaponFocus/WeaponFocus.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [
+    {
+     "type": "PrerequisiteStatValue",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "stat": "BaseAttackBonus",
+     "value": 1
+    },
+    {
+     "type": "PrerequisiteConditionForWeaponCategory",
+     "group": null,
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "weaponCategories": [
+      "Tentacle",
+      "Spike",
+      "Sting",
+      "Tail"
+     ],
+     "condition": {
+      "type": "ContextConditionCharacterClass",
+      "not": false,
+      "checkCaster": false,
+      "class": "a406d6ebea5c46bba3160246be03e96f",
+      "minLevel": 1
+     }
+    },
+    {
+     "type": "PrerequisiteConditionForWeaponCategory",
+     "group": null,
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "weaponCategories": [
+      "UnarmedStrike",
+      "Ray",
+      "Touch"
+     ],
+     "condition": {
+      "type": "ContextConditionCharacterClass",
+      "not": true,
+      "checkCaster": false,
+      "class": "26b10d4340839004f960f9816f6109fe",
+      "minLevel": 1
+     }
+    },
+    {
+     "type": "PrerequisiteConditionForWeaponCategory",
+     "group": null,
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "weaponCategories": [
+      "Bite"
+     ],
+     "condition": {
+      "type": "Group",
+      "not": false,
+      "operation": "Or",
+      "conditions": [
+       {
+        "type": "ContextConditionIsWeaponEquipped",
+        "not": false,
+        "justCheckEmptyHand": false,
+        "bothHandsAreEmpty": false,
+        "checkWeaponRangeType": false,
+        "checkWeaponCategory": true,
+        "checkSlot": false,
+        "slot": "PrimaryHand",
+        "rangeType": "Melee",
+        "category": "Bite",
+        "checkOnCaster": true
+       },
+       {
+        "type": "ContextConditionCharacterClass",
+        "not": true,
+        "checkCaster": false,
+        "class": "26b10d4340839004f960f9816f6109fe",
+        "minLevel": 1
+       }
+      ]
+     }
+    },
+    {
+     "type": "PrerequisiteConditionForWeaponCategory",
+     "group": null,
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "weaponCategories": [
+      "Claw"
+     ],
+     "condition": {
+      "type": "Group",
+      "not": false,
+      "operation": "Or",
+      "conditions": [
+       {
+        "type": "ContextConditionIsWeaponEquipped",
+        "not": false,
+        "justCheckEmptyHand": false,
+        "bothHandsAreEmpty": false,
+        "checkWeaponRangeType": false,
+        "checkWeaponCategory": true,
+        "checkSlot": false,
+        "slot": "PrimaryHand",
+        "rangeType": "Melee",
+        "category": "Claw",
+        "checkOnCaster": true
+       },
+       {
+        "type": "ContextConditionCharacterClass",
+        "not": true,
+        "checkCaster": false,
+        "class": "26b10d4340839004f960f9816f6109fe",
+        "minLevel": 1
+       }
+      ]
+     }
+    },
+    {
+     "type": "PrerequisiteConditionForWeaponCategory",
+     "group": null,
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "weaponCategories": [
+      "Gore"
+     ],
+     "condition": {
+      "type": "Group",
+      "not": false,
+      "operation": "Or",
+      "conditions": [
+       {
+        "type": "ContextConditionIsWeaponEquipped",
+        "not": false,
+        "justCheckEmptyHand": false,
+        "bothHandsAreEmpty": false,
+        "checkWeaponRangeType": false,
+        "checkWeaponCategory": true,
+        "checkSlot": false,
+        "slot": "PrimaryHand",
+        "rangeType": "Melee",
+        "category": "Gore",
+        "checkOnCaster": true
+       },
+       {
+        "type": "ContextConditionCharacterClass",
+        "not": true,
+        "checkCaster": false,
+        "class": "26b10d4340839004f960f9816f6109fe",
+        "minLevel": 1
+       }
+      ]
+     }
+    },
+    {
+     "type": "PrerequisiteConditionForWeaponCategory",
+     "group": null,
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "weaponCategories": [
+      "Hoof"
+     ],
+     "condition": {
+      "type": "Group",
+      "not": false,
+      "operation": "Or",
+      "conditions": [
+       {
+        "type": "ContextConditionCharacterClass",
+        "not": false,
+        "checkCaster": true,
+        "class": "a406d6ebea5c46bba3160246be03e96f",
+        "minLevel": 1
+       },
+       {
+        "type": "ContextConditionIsWeaponEquipped",
+        "not": false,
+        "justCheckEmptyHand": false,
+        "bothHandsAreEmpty": false,
+        "checkWeaponRangeType": false,
+        "checkWeaponCategory": true,
+        "checkSlot": false,
+        "slot": "PrimaryHand",
+        "rangeType": "Melee",
+        "category": "Hoof",
+        "checkOnCaster": true
+       }
+      ]
+     }
+    },
+    {
+     "type": "PrerequisiteConditionForWeaponCategory",
+     "group": null,
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "weaponCategories": [
+      "Slam"
+     ],
+     "condition": {
+      "type": "Group",
+      "not": false,
+      "operation": "Or",
+      "conditions": [
+       {
+        "type": "ContextConditionIsWeaponEquipped",
+        "not": false,
+        "justCheckEmptyHand": false,
+        "bothHandsAreEmpty": false,
+        "checkWeaponRangeType": false,
+        "checkWeaponCategory": true,
+        "checkSlot": false,
+        "slot": "PrimaryHand",
+        "rangeType": "Melee",
+        "category": "Slam",
+        "checkOnCaster": true
+       },
+       {
+        "type": "ContextConditionCharacterClass",
+        "not": false,
+        "checkCaster": true,
+        "class": "610d836f3a3a9ed42a4349b62f002e96",
+        "minLevel": 1
+       },
+       {
+        "type": "ContextConditionCharacterClass",
+        "not": false,
+        "checkCaster": true,
+        "class": "a406d6ebea5c46bba3160246be03e96f",
+        "minLevel": 1
+       }
+      ]
+     }
+    },
+    {
+     "type": "PrerequisiteConditionForWeaponCategory",
+     "group": null,
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "weaponCategories": [
+      "Talon"
+     ],
+     "condition": {
+      "type": "Group",
+      "not": false,
+      "operation": "Or",
+      "conditions": [
+       {
+        "type": "ContextConditionIsWeaponEquipped",
+        "not": false,
+        "justCheckEmptyHand": false,
+        "bothHandsAreEmpty": false,
+        "checkWeaponRangeType": false,
+        "checkWeaponCategory": true,
+        "checkSlot": false,
+        "slot": "PrimaryHand",
+        "rangeType": "Melee",
+        "category": "Talon",
+        "checkOnCaster": true
+       },
+       {
+        "type": "ContextConditionCharacterClass",
+        "not": false,
+        "checkCaster": true,
+        "class": "a406d6ebea5c46bba3160246be03e96f",
+        "minLevel": 1
+       }
+      ]
+     }
+    },
+    {
+     "type": "PrerequisiteConditionForWeaponCategory",
+     "group": null,
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "weaponCategories": [
+      "Wing"
+     ],
+     "condition": {
+      "type": "Group",
+      "not": false,
+      "operation": "Or",
+      "conditions": [
+       {
+        "type": "ContextConditionIsWeaponEquipped",
+        "not": false,
+        "justCheckEmptyHand": false,
+        "bothHandsAreEmpty": false,
+        "checkWeaponRangeType": false,
+        "checkWeaponCategory": true,
+        "checkSlot": false,
+        "slot": "PrimaryHand",
+        "rangeType": "Melee",
+        "category": "Wing",
+        "checkOnCaster": true
+       },
+       {
+        "type": "ContextConditionCharacterClass",
+        "not": false,
+        "checkCaster": true,
+        "class": "a406d6ebea5c46bba3160246be03e96f",
+        "minLevel": 1
+       }
+      ]
+     }
+    }
+   ],
+   "type": "BlueprintParametrizedFeature",
+   "groups": [
+    "Feat",
+    "CombatFeat",
+    "RogueTalent"
+   ],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "parametrized": {
+    "parameterType": "WeaponCategory",
+    "prerequisite": null,
+    "weaponSubCategory": "None",
+    "requireProficiency": true,
+    "ignoreParameterFeaturePrerequisites": false
+   }
+  },
+  {
+   "id": "213a8480d22206b45acbfa0619ca5aaf",
+   "internalName": "ExtraDomain",
+   "path": "Mythic/MythicAbilities/ExtraDomain.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [
+    {
+     "type": "PrerequisiteFeature",
+     "group": "Any",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "feature": "48525e5da45c9c243a343fc6545dbdb9"
+    },
+    {
+     "type": "PrerequisiteFeature",
+     "group": "Any",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "feature": "72909a37a1ed5344f88ec9d1d31f5c5b"
+    },
+    {
+     "type": "PrerequisiteFeature",
+     "group": "Any",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "feature": "e6d337e709b4478cb6e5389d3f85b601"
+    }
+   ],
+   "type": "BlueprintFeatureSelection",
+   "groups": [
+    "MythicAbility"
+   ],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "selection": {
+    "features": [
+     "750bfcd133cd52f42acbd4f7bc9cc365"
+    ],
+    "ignorePrerequisites": true,
+    "exceptWhiteListed": true,
+    "mode": "OnlyNew",
+    "group": "None",
+    "group2": "None",
+    "obligatory": false
+   }
+  },
+  {
+   "id": "247a4068296e8be42890143f451b4b45",
+   "internalName": "BasicFeatSelection",
+   "path": "Classes/Basic/BasicFeatSelection.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintFeatureSelection",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "selection": {
+    "features": [
+     "8ac59959b1b23c347a0361dc97cc786d",
+     "ac8aaf29054f5b74eb18f2af950e752d",
+     "9af88f3ed8a017b45a6837eab7437629",
+     "787e56055e3ef864d9c78a3ec21e56be",
+     "fc85925cd241dd0408ab2f4cb171b7e3",
+     "4c7205d859a1e114895e798af383d76a",
+     "9972f33f977fc724c838e59641b2fca5",
+     "0f15c6f70d8fb2b49aa6cc24239cc5fa",
+     "1e1f627d26ad36f43bbd26cc2bf8ac7e",
+     "31470b17e8446ae4ea0dacd6c5817d86"
+    ],
+    "ignorePrerequisites": false,
+    "exceptWhiteListed": false,
+    "mode": "Default",
+    "group": "Feat",
+    "group2": "TricksterFeat",
+    "obligatory": false
+   }
+  },
+  {
+   "id": "2b636b9e8dd7df94cbd372c52237eebf",
+   "internalName": "FighterTraining",
+   "path": "Classes/Magus/FighterTraining.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintFeature",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [
+    {
+     "actualClass": "45a4607686d96a1498891b3286121780",
+     "fakeClass": "48ac8db94d5de7645906c7d0ad3bcfbd",
+     "modifier": 0.5,
+     "summand": 0,
+     "forSelection": "247a4068296e8be42890143f451b4b45"
+    }
+   ],
+   "statRules": []
+  },
+  {
+   "id": "2e134d80fef14a44aae9c087215c15af",
+   "internalName": "WarpriestClassAsBABFeature",
+   "path": "Classes/Warpriest/WarpriestClassAsBABFeature.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintFeature",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [
+    {
+     "actualClass": "30b5e47d47a0e37438cc5a80c96cfb99",
+     "fakeClass": "48ac8db94d5de7645906c7d0ad3bcfbd",
+     "modifier": 1,
+     "summand": 0,
+     "forSelection": "247a4068296e8be42890143f451b4b45"
+    }
+   ],
+   "statRules": [
+    {
+     "oldStat": "BaseAttackBonus",
+     "policy": "ClassLevel",
+     "newStat": "Unknown",
+     "characterClass": "30b5e47d47a0e37438cc5a80c96cfb99",
+     "specificNumber": 0
+    }
+   ]
+  },
+  {
+   "id": "303fd456ddb14437946e344bad9a893b",
+   "internalName": "WarpriestFeatSelection",
+   "path": "Classes/Warpriest/WarpriestFeatSelection.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintFeatureSelection",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "selection": {
+    "features": [
+     "8ac59959b1b23c347a0361dc97cc786d",
+     "ac8aaf29054f5b74eb18f2af950e752d",
+     "9af88f3ed8a017b45a6837eab7437629",
+     "787e56055e3ef864d9c78a3ec21e56be",
+     "fc85925cd241dd0408ab2f4cb171b7e3",
+     "4c7205d859a1e114895e798af383d76a",
+     "9972f33f977fc724c838e59641b2fca5",
+     "0f15c6f70d8fb2b49aa6cc24239cc5fa",
+     "1e1f627d26ad36f43bbd26cc2bf8ac7e",
+     "31470b17e8446ae4ea0dacd6c5817d86"
+    ],
+    "ignorePrerequisites": false,
+    "exceptWhiteListed": false,
+    "mode": "Default",
+    "group": "CombatFeat",
+    "group2": "None",
+    "obligatory": false
+   }
+  },
+  {
+   "id": "31470b17e8446ae4ea0dacd6c5817d86",
+   "internalName": "WeaponSpecialization",
+   "path": "Feats/WeaponSpecialization/WeaponSpecialization.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [
+    {
+     "type": "PrerequisiteClassLevel",
+     "group": "Any",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "characterClass": "48ac8db94d5de7645906c7d0ad3bcfbd",
+     "level": 4,
+     "not": false
+    },
+    {
+     "type": "PrerequisiteFeature",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "feature": "1e1f627d26ad36f43bbd26cc2bf8ac7e"
+    }
+   ],
+   "type": "BlueprintParametrizedFeature",
+   "groups": [
+    "Feat",
+    "CombatFeat"
+   ],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "parametrized": {
+    "parameterType": "WeaponCategory",
+    "prerequisite": "1e1f627d26ad36f43bbd26cc2bf8ac7e",
+    "weaponSubCategory": "None",
+    "requireProficiency": true,
+    "ignoreParameterFeaturePrerequisites": false
+   }
+  },
+  {
+   "id": "48525e5da45c9c243a343fc6545dbdb9",
+   "internalName": "DomainsSelection",
+   "path": "Classes/Cleric/Domains/DomainsSelection.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintFeatureSelection",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "selection": {
+    "features": [
+     "750bfcd133cd52f42acbd4f7bc9cc365"
+    ],
+    "ignorePrerequisites": false,
+    "exceptWhiteListed": false,
+    "mode": "Default",
+    "group": "Domain",
+    "group2": "None",
+    "obligatory": false
+   }
+  },
+  {
+   "id": "4c7205d859a1e114895e798af383d76a",
+   "internalName": "SickeningCriticalFeature",
+   "path": "Feats/CriticalFeats/SickeningCriticalFeature.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [
+    {
+     "type": "PrerequisiteFeature",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "feature": "8ac59959b1b23c347a0361dc97cc786d"
+    },
+    {
+     "type": "PrerequisiteStatValue",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "stat": "BaseAttackBonus",
+     "value": 11
+    }
+   ],
+   "type": "BlueprintFeature",
+   "groups": [
+    "CombatFeat",
+    "Feat"
+   ],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": []
+  },
+  {
+   "id": "59d5445392ac62245a5ece9b01c05ee8",
+   "internalName": "RangerStyleTwoWeaponSelection6",
+   "path": "Classes/Ranger/RangerStyles/RangerStyleTwoWeaponSelection6.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [
+    {
+     "type": "PrerequisiteFeature",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "feature": "019e68517c95c5447bff125b8a91c73f"
+    }
+   ],
+   "type": "BlueprintFeatureSelection",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "selection": {
+    "features": [
+     "ac8aaf29054f5b74eb18f2af950e752d",
+     "9af88f3ed8a017b45a6837eab7437629"
+    ],
+    "ignorePrerequisites": true,
+    "exceptWhiteListed": false,
+    "mode": "Default",
+    "group": "None",
+    "group2": "None",
+    "obligatory": false
+   }
+  },
+  {
+   "id": "66befe7b24c42dd458952e3c47c93563",
+   "internalName": "MagusFeatSelection",
+   "path": "Classes/Magus/MagusFeatSelection.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintFeatureSelection",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "selection": {
+    "features": [
+     "8ac59959b1b23c347a0361dc97cc786d",
+     "ac8aaf29054f5b74eb18f2af950e752d",
+     "9af88f3ed8a017b45a6837eab7437629",
+     "787e56055e3ef864d9c78a3ec21e56be",
+     "fc85925cd241dd0408ab2f4cb171b7e3",
+     "4c7205d859a1e114895e798af383d76a",
+     "9972f33f977fc724c838e59641b2fca5",
+     "0f15c6f70d8fb2b49aa6cc24239cc5fa",
+     "1e1f627d26ad36f43bbd26cc2bf8ac7e",
+     "31470b17e8446ae4ea0dacd6c5817d86"
+    ],
+    "ignorePrerequisites": false,
+    "exceptWhiteListed": false,
+    "mode": "Default",
+    "group": "CombatFeat",
+    "group2": "WizardFeat",
+    "obligatory": false
+   }
+  },
+  {
+   "id": "750bfcd133cd52f42acbd4f7bc9cc365",
+   "internalName": "AirDomainProgression",
+   "path": "Classes/Cleric/Domains/Air/AirDomainProgression.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [
+    {
+     "type": "PrerequisiteFeature",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": true,
+     "whiteListed": false,
+     "feature": "6e5f4ff5a7010754ca78708ce1a9b233"
+    },
+    {
+     "type": "PrerequisiteNoFeature",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": true,
+     "whiteListed": true,
+     "feature": "d7169e8978d9e9d418398eab946c49e5"
+    },
+    {
+     "type": "PrerequisiteNoFeature",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": true,
+     "whiteListed": true,
+     "feature": "0a794d48ccec4a91a1230f714f0666b9"
+    }
+   ],
+   "type": "BlueprintProgression",
+   "groups": [
+    "Domain"
+   ],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "progression": {
+    "levels": [],
+    "classes": [
+     {
+      "id": "67819271767a9dd4fbfd4ae700befea0",
+      "additionalLevel": 0
+     },
+     {
+      "id": "f1a70d9e1b0b41e49874e1fa9052a1ce",
+      "additionalLevel": 0
+     },
+     {
+      "id": "34ecd1b5e1b90b9498795791b0855239",
+      "additionalLevel": 0
+     },
+     {
+      "id": "52dbfd8505e22f84fad8d702611f60b7",
+      "additionalLevel": 0
+     }
+    ],
+    "archetypes": [
+     {
+      "id": "f996f0a18e5d945459e710ee3a6dd485",
+      "additionalLevel": -2
+     },
+     {
+      "id": "5c77110cd0414e7eb4c2e485659c9a46",
+      "additionalLevel": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "787e56055e3ef864d9c78a3ec21e56be",
+   "internalName": "BlindingCriticalFeature",
+   "path": "Feats/CriticalFeats/BlindingCriticalFeature.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [
+    {
+     "type": "PrerequisiteFeature",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "feature": "8ac59959b1b23c347a0361dc97cc786d"
+    },
+    {
+     "type": "PrerequisiteStatValue",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "stat": "BaseAttackBonus",
+     "value": 15
+    }
+   ],
+   "type": "BlueprintFeature",
+   "groups": [
+    "CombatFeat",
+    "Feat"
+   ],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": []
+  },
+  {
+   "id": "8a91753b978e3b34b9425419179aafd6",
+   "internalName": "MonkProgression",
+   "path": "Classes/Monk/MonkProgression.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintProgression",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "progression": {
+    "levels": [
+     {
+      "level": 6,
+      "features": [
+       "b993f42cb119b4f40ac423ae76394374"
+      ]
+     }
+    ],
+    "classes": [
+     {
+      "id": "e8f21e5b58e0569468e420ebea456124",
+      "additionalLevel": 0
+     }
+    ],
+    "archetypes": []
+   }
+  },
+  {
+   "id": "8ac59959b1b23c347a0361dc97cc786d",
+   "internalName": "CriticalFocus",
+   "path": "Feats/CriticalFocus.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [
+    {
+     "type": "PrerequisiteStatValue",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "stat": "BaseAttackBonus",
+     "value": 9
+    }
+   ],
+   "type": "BlueprintFeature",
+   "groups": [
+    "CombatFeat",
+    "Feat"
+   ],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": []
+  },
+  {
+   "id": "97261d609529d834eba4fd4da1bc44dc",
+   "internalName": "RangerProgression",
+   "path": "Classes/Ranger/RangerProgression.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintProgression",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "progression": {
+    "levels": [],
+    "classes": [
+     {
+      "id": "cda0615668a6df14eb36ba19ee881af6",
+      "additionalLevel": 0
+     }
+    ],
+    "archetypes": []
+   }
+  },
+  {
+   "id": "983e8ad193160b44da80b38af4927e75",
+   "internalName": "EldritchKnightDiverseTraining",
+   "path": "Classes/EldritchKnight/EldritchKnightDiverseTraining.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintFeature",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [
+    {
+     "actualClass": "de52b73972f0ed74c87f8f6a8e20b542",
+     "fakeClass": "48ac8db94d5de7645906c7d0ad3bcfbd",
+     "modifier": 1,
+     "summand": 0,
+     "forSelection": "247a4068296e8be42890143f451b4b45"
+    }
+   ],
+   "statRules": []
+  },
+  {
+   "id": "9972f33f977fc724c838e59641b2fca5",
+   "internalName": "PowerAttackFeature",
+   "path": "Feats/PowerAttack/PowerAttackFeature.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [
+    {
+     "type": "PrerequisiteStatValue",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "stat": "Strength",
+     "value": 13
+    }
+   ],
+   "type": "BlueprintFeature",
+   "groups": [
+    "CombatFeat",
+    "Feat"
+   ],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": []
+  },
+  {
+   "id": "9ab2ec65977cc524a99600babc7fe3b6",
+   "internalName": "SwordSaintFighterTraining",
+   "path": "Classes/Magus/Archetypes/SwordSaint/SwordSaintFighterTraining.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintFeature",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [
+    {
+     "actualClass": "45a4607686d96a1498891b3286121780",
+     "fakeClass": "48ac8db94d5de7645906c7d0ad3bcfbd",
+     "modifier": 1,
+     "summand": -3,
+     "forSelection": "247a4068296e8be42890143f451b4b45"
+    }
+   ],
+   "statRules": []
+  },
+  {
+   "id": "9af88f3ed8a017b45a6837eab7437629",
+   "internalName": "TwoWeaponFightingImproved",
+   "path": "Feats/TwoWeaponFightingImproved.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [
+    {
+     "type": "PrerequisiteStatValue",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "stat": "Dexterity",
+     "value": 17
+    },
+    {
+     "type": "PrerequisiteFeature",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "feature": "ac8aaf29054f5b74eb18f2af950e752d"
+    },
+    {
+     "type": "PrerequisiteStatValue",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "stat": "BaseAttackBonus",
+     "value": 6
+    }
+   ],
+   "type": "BlueprintFeature",
+   "groups": [
+    "CombatFeat",
+    "Feat"
+   ],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": []
+  },
+  {
+   "id": "ac8aaf29054f5b74eb18f2af950e752d",
+   "internalName": "TwoWeaponFighting",
+   "path": "Feats/TwoWeaponFighting.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [
+    {
+     "type": "PrerequisiteStatValue",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "stat": "Dexterity",
+     "value": 15
+    },
+    {
+     "type": "PrerequisiteStatValue",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "stat": "Intelligence",
+     "value": 3
+    }
+   ],
+   "type": "BlueprintFeature",
+   "groups": [
+    "CombatFeat",
+    "Feat"
+   ],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": []
+  },
+  {
+   "id": "b2cd67193d1199f41bc6ecec3a2f2c87",
+   "internalName": "ClericProgression",
+   "path": "Classes/Cleric/ClericProgression.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintProgression",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "progression": {
+    "levels": [
+     {
+      "level": 1,
+      "features": [
+       "48525e5da45c9c243a343fc6545dbdb9"
+      ]
+     }
+    ],
+    "classes": [
+     {
+      "id": "67819271767a9dd4fbfd4ae700befea0",
+      "additionalLevel": 0
+     }
+    ],
+    "archetypes": []
+   }
+  },
+  {
+   "id": "b50e94b57be32f74892f381ae2a8905a",
+   "internalName": "FighterProgression",
+   "path": "Classes/Fighter/FighterProgression.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintProgression",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "progression": {
+    "levels": [],
+    "classes": [
+     {
+      "id": "48ac8db94d5de7645906c7d0ad3bcfbd",
+      "additionalLevel": 0
+     }
+    ],
+    "archetypes": []
+   }
+  },
+  {
+   "id": "b74d6e1fdd8ad154986968f0a01334d0",
+   "internalName": "EldritchKnightProgression",
+   "path": "Classes/EldritchKnight/EldritchKnightProgression.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintProgression",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "progression": {
+    "levels": [
+     {
+      "level": 1,
+      "features": [
+       "983e8ad193160b44da80b38af4927e75",
+       "da03141df23f3fe45b0c7c323a8e5a0e"
+      ]
+     },
+     {
+      "level": 5,
+      "features": [
+       "da03141df23f3fe45b0c7c323a8e5a0e"
+      ]
+     },
+     {
+      "level": 9,
+      "features": [
+       "da03141df23f3fe45b0c7c323a8e5a0e"
+      ]
+     }
+    ],
+    "classes": [
+     {
+      "id": "de52b73972f0ed74c87f8f6a8e20b542",
+      "additionalLevel": 0
+     }
+    ],
+    "archetypes": []
+   }
+  },
+  {
+   "id": "b993f42cb119b4f40ac423ae76394374",
+   "internalName": "MonkBonusFeatSelectionLevel6",
+   "path": "Classes/Monk/MonkBonusFeatSelectionLevel6.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintFeatureSelection",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "selection": {
+    "features": [
+     "0f15c6f70d8fb2b49aa6cc24239cc5fa"
+    ],
+    "ignorePrerequisites": true,
+    "exceptWhiteListed": false,
+    "mode": "Default",
+    "group": "None",
+    "group2": "None",
+    "obligatory": false
+   }
+  },
+  {
+   "id": "d7169e8978d9e9d418398eab946c49e5",
+   "internalName": "AirDomainProgressionSecondary",
+   "path": "Classes/Cleric/Domains/Air/AirDomainProgressionSecondary.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [
+    {
+     "type": "PrerequisiteFeature",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": true,
+     "whiteListed": false,
+     "feature": "6e5f4ff5a7010754ca78708ce1a9b233"
+    },
+    {
+     "type": "PrerequisiteNoFeature",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": true,
+     "whiteListed": true,
+     "feature": "750bfcd133cd52f42acbd4f7bc9cc365"
+    },
+    {
+     "type": "PrerequisiteNoFeature",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": true,
+     "whiteListed": true,
+     "feature": "d7169e8978d9e9d418398eab946c49e5"
+    },
+    {
+     "type": "PrerequisiteNoFeature",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": true,
+     "whiteListed": true,
+     "feature": "0a794d48ccec4a91a1230f714f0666b9"
+    }
+   ],
+   "type": "BlueprintProgression",
+   "groups": [
+    "ClericSecondaryDomain"
+   ],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "progression": {
+    "levels": [],
+    "classes": [
+     {
+      "id": "67819271767a9dd4fbfd4ae700befea0",
+      "additionalLevel": 0
+     }
+    ],
+    "archetypes": []
+   }
+  },
+  {
+   "id": "da03141df23f3fe45b0c7c323a8e5a0e",
+   "internalName": "EldritchKnightFeatSelection",
+   "path": "Classes/EldritchKnight/EldritchKnightFeatSelection.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintFeatureSelection",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": [],
+   "selection": {
+    "features": [
+     "8ac59959b1b23c347a0361dc97cc786d",
+     "ac8aaf29054f5b74eb18f2af950e752d",
+     "9af88f3ed8a017b45a6837eab7437629",
+     "787e56055e3ef864d9c78a3ec21e56be",
+     "fc85925cd241dd0408ab2f4cb171b7e3",
+     "4c7205d859a1e114895e798af383d76a",
+     "9972f33f977fc724c838e59641b2fca5",
+     "0f15c6f70d8fb2b49aa6cc24239cc5fa",
+     "1e1f627d26ad36f43bbd26cc2bf8ac7e",
+     "31470b17e8446ae4ea0dacd6c5817d86"
+    ],
+    "ignorePrerequisites": false,
+    "exceptWhiteListed": false,
+    "mode": "Default",
+    "group": "CombatFeat",
+    "group2": "None",
+    "obligatory": false
+   }
+  },
+  {
+   "id": "eadc14e84c7e3c34684252b5c6459a45",
+   "internalName": "EldritchScionFighterTraining",
+   "path": "Classes/MagusEldritchScion/EldritchScionFighterTraining.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "type": "BlueprintFeature",
+   "groups": [],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [
+    {
+     "actualClass": "45a4607686d96a1498891b3286121780",
+     "fakeClass": "48ac8db94d5de7645906c7d0ad3bcfbd",
+     "modifier": 0.5,
+     "summand": 0,
+     "forSelection": "247a4068296e8be42890143f451b4b45"
+    }
+   ],
+   "statRules": []
+  },
+  {
+   "id": "fc85925cd241dd0408ab2f4cb171b7e3",
+   "internalName": "CriticalMastery",
+   "path": "Feats/CriticalFeats/CriticalMastery.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [
+    {
+     "type": "PrerequisiteClassLevel",
+     "group": "Any",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "characterClass": "48ac8db94d5de7645906c7d0ad3bcfbd",
+     "level": 14,
+     "not": false
+    },
+    {
+     "type": "PrerequisiteFeature",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "feature": "8ac59959b1b23c347a0361dc97cc786d"
+    },
+    {
+     "type": "PrerequisiteFeaturesFromList",
+     "group": "All",
+     "checkInProgression": false,
+     "hideInUI": false,
+     "whiteListed": false,
+     "features": [
+      "787e56055e3ef864d9c78a3ec21e56be",
+      "7c492212d25d8f04fbd43eb99d780b1e",
+      "4c7205d859a1e114895e798af383d76a",
+      "055fb8dcaf6be334ca13172bafa9e782",
+      "12c1b556df3b667458ae200bfb38ccb8"
+     ],
+     "amount": 2,
+     "restrictIfNot": false
+    }
+   ],
+   "type": "BlueprintFeature",
+   "groups": [
+    "CombatFeat",
+    "Feat"
+   ],
+   "ranks": 1,
+   "isClassFeature": true,
+   "classLevelRules": [],
+   "statRules": []
+  }
+ ],
+ "classes": [
+  {
+   "id": "30b5e47d47a0e37438cc5a80c96cfb99",
+   "internalName": "WarpriestClass",
+   "path": "Classes/Warpriest/WarpriestClass.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "progression": "062b215705430ad47b7174c1e75d285e",
+   "archetypes": [],
+   "baseAttackBonus": "4c936de4249b61e419a3fb775b9f2581",
+   "prestigeClass": false,
+   "isMythic": false
+  },
+  {
+   "id": "45a4607686d96a1498891b3286121780",
+   "internalName": "MagusClass",
+   "path": "Classes/Magus/MagusClass.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "progression": "1b912721a7e075d4f9cfe8dafa39414c",
+   "archetypes": [
+    "d078b2ef073f2814c9e338a789d97b73",
+    "7d6678f2160018049814838af2ab4236"
+   ],
+   "baseAttackBonus": "4c936de4249b61e419a3fb775b9f2581",
+   "prestigeClass": false,
+   "isMythic": false
+  },
+  {
+   "id": "48ac8db94d5de7645906c7d0ad3bcfbd",
+   "internalName": "FighterClass",
+   "path": "Classes/Fighter/FighterClass.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "progression": "b50e94b57be32f74892f381ae2a8905a",
+   "archetypes": [],
+   "baseAttackBonus": "b3057560ffff3514299e8b93e7648a9d",
+   "prestigeClass": false,
+   "isMythic": false
+  },
+  {
+   "id": "67819271767a9dd4fbfd4ae700befea0",
+   "internalName": "ClericClass",
+   "path": "Classes/Cleric/ClericClass.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "progression": "b2cd67193d1199f41bc6ecec3a2f2c87",
+   "archetypes": [],
+   "baseAttackBonus": "4c936de4249b61e419a3fb775b9f2581",
+   "prestigeClass": false,
+   "isMythic": false
+  },
+  {
+   "id": "ba34257984f4c41408ce1dc2004e342e",
+   "internalName": "WizardClass",
+   "path": "Classes/Wizard/WizardClass.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "progression": "02f3049806dbf62459259ea8cae8f715",
+   "archetypes": [],
+   "baseAttackBonus": "0538081888b2d8c41893d25d098dee99",
+   "prestigeClass": false,
+   "isMythic": false
+  },
+  {
+   "id": "cda0615668a6df14eb36ba19ee881af6",
+   "internalName": "RangerClass",
+   "path": "Classes/Ranger/RangerClass.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "progression": "97261d609529d834eba4fd4da1bc44dc",
+   "archetypes": [],
+   "baseAttackBonus": "b3057560ffff3514299e8b93e7648a9d",
+   "prestigeClass": false,
+   "isMythic": false
+  },
+  {
+   "id": "de52b73972f0ed74c87f8f6a8e20b542",
+   "internalName": "EldritchKnightClass",
+   "path": "Classes/EldritchKnight/EldritchKnightClass.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "progression": "b74d6e1fdd8ad154986968f0a01334d0",
+   "archetypes": [],
+   "baseAttackBonus": "b3057560ffff3514299e8b93e7648a9d",
+   "prestigeClass": true,
+   "isMythic": false
+  },
+  {
+   "id": "e8f21e5b58e0569468e420ebea456124",
+   "internalName": "MonkClass",
+   "path": "Classes/Monk/MonkClass.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "progression": "8a91753b978e3b34b9425419179aafd6",
+   "archetypes": [],
+   "baseAttackBonus": "b3057560ffff3514299e8b93e7648a9d",
+   "prestigeClass": false,
+   "isMythic": false
+  }
+ ],
+ "archetypes": [
+  {
+   "id": "7d6678f2160018049814838af2ab4236",
+   "internalName": "SwordSaintArchetype",
+   "path": "Classes/Magus/Archetypes/SwordSaint/SwordSaintArchetype.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "classes": [
+    "45a4607686d96a1498891b3286121780"
+   ],
+   "addFeatures": [
+    {
+     "level": 7,
+     "features": [
+      "9ab2ec65977cc524a99600babc7fe3b6"
+     ]
+    }
+   ],
+   "removeFeatures": [
+    {
+     "level": 10,
+     "features": [
+      "2b636b9e8dd7df94cbd372c52237eebf"
+     ]
+    }
+   ],
+   "baseAttackBonus": null
+  },
+  {
+   "id": "d078b2ef073f2814c9e338a789d97b73",
+   "internalName": "EldritchScionArchetype",
+   "path": "Classes/Magus/Archetypes/EldritchScion/EldritchScionArchetype.jbp",
+   "name": null,
+   "description": null,
+   "prerequisites": [],
+   "classes": [
+    "45a4607686d96a1498891b3286121780"
+   ],
+   "addFeatures": [],
+   "removeFeatures": [],
+   "baseAttackBonus": null
+  }
+ ]
+}

@@ -264,3 +264,7 @@ A trial run of all 12 test cases on the real data matched the Expected column. T
 3. Loremaster's combat feat secret, Weapon Specialization: can you pick a weapon you have no Weapon Focus in?
 
 **Not in the data we extract:** which weapons belong to a type such as "one-handed piercing", and Eldritch Knight's text about adding levels to an arcane class.
+
+## Phase 4 results
+
+All 12 cases pass as tests in `scripts/blueprints/__tests__/cases.test.ts`. Findings, proposed schema and the decision (**go**) are in `docs/spikes/blueprint-parsing.md`.
