@@ -90,7 +90,7 @@ Start with these types. They fully cover 212 of the 276 entries in the ordinary 
 
 **`m_ForSelection` is the biggest open question.** All six "counts as Fighter" rules point at the ordinary feat list, `BasicFeatSelection` (`247a4068296e8be42890143f451b4b45`). None points at the class's own bonus feat list. Read literally, a Warpriest counts as a Fighter in ordinary feat slots but **not** in Warpriest bonus feats, which is the reverse of what the tabletop rule would suggest. Only the game can settle it.
 
-**Cody's answer (2026-12-26):** Weapon Specialization comes through the **Warpriest bonus combat feat slot specifically**. So the literal reading is wrong for Warpriest. Do not code `m_ForSelection` as "applies only in this selection". A plain reversal ("applies everywhere except this selection") is not proven either: `MysteryGiftFeature` (Magic Deceiver) points at `OracleRevelationSelection`, the very list it seems meant to help with.
+**Cody's in-game checks (2026-12-27):** Eldritch Knight is offered Weapon Specialization in **both** the ordinary and the bonus slot. Warpriest 6 is offered it in the bonus slot; the ordinary slot was not checked. So for Eldritch Knight the field is neither "only in this selection" nor "everywhere except this selection". Working assumption: **`m_ForSelection` does not restrict anything**, and the rule applies in every slot. Extract the field anyway. Still unchecked: Warpriest ordinary slot, Magus, and whether the Eldritch Knight tested had any Fighter levels.
 
 ## Plan
 
@@ -114,10 +114,10 @@ The GUIDs come from a modding library, so check that each exists in Cody's versi
 | 2 | Improved Two-Weapon Fighting, ordinary slot | `9af88f3ed8a017b45a6837eab7437629` | Refused without Dexterity 17, base attack 6 and Two-Weapon Fighting |
 | 3 | The same feat, Ranger two-weapon style, level 6 | via `59d5445392ac62245a5ece9b01c05ee8` | Allowed anyway |
 | 4 | Monk bonus feats, level 6 | selection `b993f42cb119b4f40ac423ae76394374` | Skips prerequisites |
-| 5 | Magus taking Weapon Specialization | feat `31470b17e8446ae4ea0dacd6c5817d86`, feature `2b636b9e8dd7df94cbd372c52237eebf` | Half of Magus levels count as Fighter. Which slots is open: see `m_ForSelection` |
+| 5 | Magus taking Weapon Specialization | feat `31470b17e8446ae4ea0dacd6c5817d86`, feature `2b636b9e8dd7df94cbd372c52237eebf` | Half of Magus levels count as Fighter. Expected in every slot: see `m_ForSelection` |
 | 6 | Sword Saint, same question | feature `9ab2ec65977cc524a99600babc7fe3b6` | Magus levels minus 3, gained at level 7 |
 | 7 | Eldritch Scion, same question | feature `eadc14e84c7e3c34684252b5c6459a45` | Separate feature, same values as Magus (0.5) |
-| 8 | Warpriest bonus feats | feature `2e134d80fef14a44aae9c087215c15af`, selection `303fd456ddb14437946e344bad9a893b` | Has both exception types, but the class level one points at the ordinary list, not this selection. Cody: Weapon Specialization is allowed here, and not in the ordinary slot |
+| 8 | Warpriest bonus feats | feature `2e134d80fef14a44aae9c087215c15af`, selection `303fd456ddb14437946e344bad9a893b` | Has both exception types, but the class level one points at the ordinary list, not this selection. Cody saw Weapon Specialization offered here at Warpriest 6. Ordinary slot: expected, not checked |
 | 9 | Eldritch Knight, Diverse Training | feature `983e8ad193160b44da80b38af4927e75` | Counts as Fighter levels |
 | 10 | Weapon Specialization with a different weapon than Weapon Focus | focus `1e1f627d26ad36f43bbd26cc2bf8ac7e` | Refused: the weapon must match |
 | 11 | Critical Mastery (`Amount` 2 of 5). Only Diva Strike and Diva Advance also qualify | `fc85925cd241dd0408ab2f4cb171b7e3` | Needs that many from the list |
@@ -222,8 +222,8 @@ Only the types we use. The full list is in the git-ignored `.blueprint-output/ph
 
 ### Questions to check in the game
 
-1. Warpriest bonus feat, Warpriest level 6, no Fighter levels, with Weapon Focus: is Weapon Specialization offered in the **bonus** feat slot? In an **ordinary** slot? **Answered: the bonus slot specifically.**
+1. Warpriest bonus feat, Warpriest level 6, no Fighter levels, with Weapon Focus: is Weapon Specialization offered in the **bonus** feat slot? In an **ordinary** slot? **Bonus slot: yes. Ordinary slot: not checked, expected yes** (first ordinary feat after Warpriest 4 is at character level 5).
 2. Same question for Magus from level 10, when the rule is gained.
 3. Magus level 11, in whichever slot question 2 shows the rule works: is Disruptive (needs Fighter 6) offered? Half of 11 is 5.5, so yes means it rounds up. Meet its other prerequisites first.
-4. Eldritch Knight, no Fighter levels, enough Eldritch Knight levels for the feat: does Diverse Training count in an **ordinary** slot, the Eldritch Knight bonus slot, or both? This tells a reversed `m_ForSelection` apart from a Warpriest quirk.
+4. Eldritch Knight, no Fighter levels, enough Eldritch Knight levels for the feat: does Diverse Training count in an **ordinary** slot, the Eldritch Knight bonus slot, or both? **Answered: both.**
 5. Loremaster's combat feat secret: does it really offer feats you do not qualify for?
