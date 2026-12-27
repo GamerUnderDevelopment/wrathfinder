@@ -4,7 +4,8 @@ import { db } from "~/server/db";
 import { characters } from "~/server/db/schema";
 import { characterRepository } from "~/server/db/character";
 
-describe("Character", () => {
+// Deletes every character, so it needs its own database: see vitest.config.ts.
+describe.skipIf(!process.env.TEST_DATABASE_URL)("Character", () => {
   afterEach(async () => {
     await db.delete(characters);
   });

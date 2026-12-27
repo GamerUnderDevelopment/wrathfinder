@@ -5,6 +5,24 @@ import { config } from "dotenv";
 
 config({ path: ".env" });
 
+// Tests delete rows, so they must never reach the app's database.
+// Database tests run only against TEST_DATABASE_URL, and are skipped without it.
+const sameDatabase = (a: string, b: string) => {
+  const [x, y] = [new URL(a), new URL(b)];
+  return x.host === y.host && x.pathname === y.pathname;
+};
+const { DATABASE_URL, TEST_DATABASE_URL } = process.env;
+if (
+  TEST_DATABASE_URL &&
+  DATABASE_URL &&
+  sameDatabase(TEST_DATABASE_URL, DATABASE_URL)
+) {
+  throw new Error("TEST_DATABASE_URL points at the same database as DATABASE_URL");
+}
+process.env.DATABASE_URL =
+  // Without a test database: an address that nothing answers on.
+  TEST_DATABASE_URL || "postgresql://none:none@127.0.0.1:1/none";
+
 export default defineConfig({
   plugins: [react()],
   test: {
