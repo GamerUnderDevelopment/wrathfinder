@@ -46,3 +46,6 @@ yarn-error.log*
 .idea
 .vercel
 .env*.local
+
+# blueprint spike output (game data, never commit)
+/.blueprint-output/
