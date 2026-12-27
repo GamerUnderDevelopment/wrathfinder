@@ -8,8 +8,12 @@ config({ path: ".env" });
 // Tests delete rows, so they must never reach the app's database.
 // Database tests run only against TEST_DATABASE_URL, and are skipped without it.
 const sameDatabase = (a: string, b: string) => {
-  const [x, y] = [new URL(a), new URL(b)];
-  return x.host === y.host && x.pathname === y.pathname;
+  // Neon serves one database at two addresses, with and without "-pooler".
+  const address = (url: string) => {
+    const { hostname, pathname } = new URL(url);
+    return hostname.replace("-pooler", "") + pathname;
+  };
+  return address(a) === address(b);
 };
 const { DATABASE_URL, TEST_DATABASE_URL } = process.env;
 if (
