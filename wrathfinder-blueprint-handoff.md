@@ -85,12 +85,12 @@ Start with these types. They fully cover 212 of the 276 entries in the ordinary 
 |---|---|---|
 | Ignore prerequisites | `IgnorePrerequisites` on the **selection** | Feats taken through it skip their checks |
 | Whitelist | `ExceptWhiteListed` on the selection, with `IsFeatureSelectionWhiteList` on a prerequisite | Prerequisites marked this way **still apply**, even though the selection ignores the rest. **Used by exactly one selection**, the mythic ability Extra Domain |
-| Counts as another class | `ClassLevelsForPrerequisites` on a granted feature: `m_ActualClass`, `m_FakeClass`, `Modifier`, `Summand`, `m_ForSelection` | Levels in the actual class count toward the fake one. Expected: `levels * Modifier + Summand`; rounding unknown. 7 features have it |
+| Counts as another class | `ClassLevelsForPrerequisites` on a granted feature: `m_ActualClass`, `m_FakeClass`, `Modifier`, `Summand`, `m_ForSelection` | Levels in the actual class count toward the fake one. `levels * Modifier + Summand`, **rounded down** (Cody, in game, Magus). 7 features have it |
 | Stands in for a stat | `ReplaceStatForPrerequisites` on a granted feature: `OldStat`, `NewStat`, `m_CharacterClass`, `SpecificNumber`, `Policy` (`NewStat`, `ClassLevel` or `MagusBaseAttack` in use). 3 features have it: Warpriest, Sword Saint, Kinetic Knight | Another stat, class levels or a fixed number replaces or adds to a stat, for prerequisite checks only |
 
 **`m_ForSelection` does not appear to restrict anything (checked in the game, see below).** All six "counts as Fighter" rules point at the ordinary feat list, `BasicFeatSelection` (`247a4068296e8be42890143f451b4b45`). None points at the class's own bonus feat list. Read literally, a Warpriest counts as a Fighter in ordinary feat slots but **not** in Warpriest bonus feats, which is the reverse of what the tabletop rule would suggest. The game shows otherwise.
 
-**Cody's in-game checks (2026-12-27):** Eldritch Knight is offered Weapon Specialization in **both** the ordinary and the bonus slot. Warpriest is offered it in **both** too: the ordinary slot at level 5 and the bonus slot at level 6. So the field is neither "only in this selection" nor "everywhere except this selection". Rule to code: **`m_ForSelection` does not restrict anything**, and the rule applies in every slot. Extract the field anyway. Still unchecked: Magus, and whether the Eldritch Knight tested had any Fighter levels.
+**Cody's in-game checks (2026-12-27):** Eldritch Knight is offered Weapon Specialization in **both** the ordinary and the bonus slot. Warpriest is offered it in **both** too: the ordinary slot at level 5 and the bonus slot at level 6. So the field is neither "only in this selection" nor "everywhere except this selection". Rule to code: **`m_ForSelection` does not restrict anything**, and the rule applies in every slot. Extract the field anyway. Still unchecked: whether the Eldritch Knight tested had any Fighter levels.
 
 ## Plan
 
@@ -149,8 +149,8 @@ A well-explained no-go is a successful result.
 | Confidence | What |
 |---|---|
 | Confirmed in the game files (Phase 1) | File locations, `.jbp` format, reference and text lookup rules, type and field names as corrected above, every test case GUID |
-| Expected, not confirmed | `All`/`Any` logic, the class level formula, every "Expected" result above |
-| Unknown | `ForcedTrue`, `Amount: 0`, rounding, what `CheckInProgression` and `Mode` (`Default`, `OnlyNew`, `OnlyRankUp`) change in practice, whether any rule exists only in game code |
+| Expected, not confirmed | `All`/`Any` logic, every "Expected" result above |
+| Unknown | `ForcedTrue`, `Amount: 0`, what `CheckInProgression` and `Mode` (`Default`, `OnlyNew`, `OnlyRankUp`) change in practice, whether any rule exists only in game code |
 
 If something can only be answered from game code, write it down as an open question. Do not start decompiling without asking.
 
@@ -224,6 +224,19 @@ Only the types we use. The full list is in the git-ignored `.blueprint-output/ph
 
 1. Warpriest bonus feat, Warpriest level 6, no Fighter levels, with Weapon Focus: is Weapon Specialization offered in the **bonus** feat slot? In an **ordinary** slot? **Answered: both** (ordinary at level 5, bonus at level 6).
 2. Same question for Magus from level 10, when the rule is gained.
-3. Magus level 11, in whichever slot question 2 shows the rule works: is Disruptive (needs Fighter 6) offered? Half of 11 is 5.5, so yes means it rounds up. Meet its other prerequisites first.
+3. Magus level 11, in whichever slot question 2 shows the rule works: is Disruptive (needs Fighter 6) offered? Half of 11 is 5.5, so yes means it rounds up. **Answered: it rounds down.**
 4. Eldritch Knight, no Fighter levels, enough Eldritch Knight levels for the feat: does Diverse Training count in an **ordinary** slot, the Eldritch Knight bonus slot, or both? **Answered: both.**
-5. Loremaster's combat feat secret: does it really offer feats you do not qualify for?
+5. Loremaster's combat feat secret: does it really offer feats you do not qualify for? **Answered: yes, any combat feat, prerequisites ignored.** This confirms `IgnorePrerequisites`.
+
+## Phase 2 results
+
+Run `pnpm blueprints:extract` (needs Node 24, takes about 7 seconds). Pass another game folder as an argument if needed. It writes `features.json`, `classes.json`, `archetypes.json`, `report.json` and `report.md` to the git-ignored `.blueprint-output/normalized/`.
+
+- **Ordinary feats:** 276 of 276 have every prerequisite parsed, and 633 of 633 when nested selections are followed. Parsed means the data was read in full. Whether we *evaluate* it correctly is Phase 3.
+- **Unknown prerequisites:** 1 of 4,536. `MythicLichSkeletonFighterClass` has a `PrerequisiteClassLevel` with no class. It is kept raw.
+- **References that lead nowhere:** 5, four of them on that same class. The fifth is on the Separatist version of the Scalykind domain.
+- **Missing text:** 103 entries. No ordinary feat lacks a name.
+- An unknown type, field or value is kept raw and listed in the report. Deleted blueprints and disabled components are left out.
+- Two runs give identical files. A separate Python check of every record found no differences from the raw data.
+
+`PrerequisiteConditionForWeaponCategory` and some conditions depend on what the character has equipped, or on story progress. Phase 3 must decide how to answer those for a planner.

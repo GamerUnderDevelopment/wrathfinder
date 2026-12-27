@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "blueprints:extract": "node scripts/blueprints/extract.ts",
     "build": "next build",
     "check": "next lint && tsc --noEmit",
     "db:push": "drizzle-kit push",
