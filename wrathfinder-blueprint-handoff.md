@@ -240,3 +240,27 @@ Run `pnpm blueprints:extract` (needs Node 24, takes about 7 seconds). Pass anoth
 - Two runs give identical files. A separate Python check of every record found no differences from the raw data.
 
 `PrerequisiteConditionForWeaponCategory` and some conditions depend on what the character has equipped, or on story progress. Phase 3 must decide how to answer those for a planner.
+
+## Phase 3 results
+
+`canTake(data, character, featId, selectionId, parameter?)` in `scripts/blueprints/evaluate.ts` answers `allowed`, `refused` or `depends`, with reasons. `depends` covers equipment, story progress, anything the caller left out, and rules we have not settled. `grantedFeatures` works out what class levels and archetypes give.
+
+A trial run of all 12 test cases on the real data matched the Expected column. They become proper tests in Phase 4.
+
+**Settled by the game's own texts:** "counts as Fighter" levels stack with real Fighter levels (Magus, Sword Saint, Eldritch Knight).
+
+**Read from the data, not confirmed in the game:**
+
+- `All`/`Any`: every `All` plus one `Any`. It gives sensible rules throughout, such as Pummeling Bully: both feats, plus base attack 9 or Monk 5.
+- `ForcedTrue`: passing it overrides the rest. All 7 uses say "already has a level in this class" or close to it.
+- `Amount: 0`: at least one. Paladin lists its gods this way.
+- `Mode`: `OnlyNew` refuses what you have, `OnlyRankUp` refuses what you do not.
+- `CheckInProgression` is not used.
+
+**Answered `depends` until checked in the game:**
+
+1. Warpriest 4 / Fighter 4 (base attack 7), choosing a feat that needs base attack 8, such as Improved Critical: is it offered? Yes means class levels replace only Warpriest's share of base attack.
+2. Proficient with some but not all of a listed group (bucklers only, looking at Shield Focus): is it offered? And with some martial weapons, is Martial Weapon Proficiency offered?
+3. Loremaster's combat feat secret, Weapon Specialization: can you pick a weapon you have no Weapon Focus in?
+
+**Not in the data we extract:** which weapons belong to a type such as "one-handed piercing", and Eldritch Knight's text about adding levels to an arcane class.
