@@ -3,6 +3,12 @@ import { type DefaultSession, type NextAuthConfig } from "next-auth";
 import DiscordProvider from "next-auth/providers/discord";
 
 import { db } from "~/server/db";
+import {
+  accounts,
+  sessions,
+  users,
+  verificationTokens,
+} from "~/server/db/schema";
 
 /**
  * Module augmentation for `next-auth` types. Allows us to add custom properties to the `session`
@@ -43,7 +49,15 @@ export const authConfig = {
      * @see https://next-auth.js.org/providers/github
      */
   ],
-  adapter: DrizzleAdapter(db),
+  // Pass our own tables: the adapter's defaults use different column names.
+  adapter: DrizzleAdapter(db, {
+    usersTable: users,
+    // @ts-expect-error The adapter's types want an integer expires_at. Ours is a
+    // bigint read as a number, which works the same.
+    accountsTable: accounts,
+    sessionsTable: sessions,
+    verificationTokensTable: verificationTokens,
+  }),
   callbacks: {
     session: ({ session, user }) => ({
       ...session,
