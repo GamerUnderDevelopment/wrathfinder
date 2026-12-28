@@ -38,5 +38,5 @@
     "**/*.js",
     ".next/types/**/*.ts"
 , "src/app/page.tsx.bak"  ],
-  "exclude": ["node_modules", "generated"]
+  "exclude": ["node_modules"]
 }

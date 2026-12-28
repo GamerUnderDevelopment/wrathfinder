@@ -9,8 +9,6 @@
 /coverage
 
 # database
-/prisma/db.sqlite
-/prisma/db.sqlite-journal
 db.sqlite
 
 # next.js
@@ -46,3 +44,6 @@ yarn-error.log*
 .idea
 .vercel
 .env*.local
+
+# blueprint spike output (game data, never commit)
+/.blueprint-output/
