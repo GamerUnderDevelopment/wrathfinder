@@ -33,6 +33,8 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
+    // next-auth imports "next/server" in a way only a bundler can resolve.
+    server: { deps: { inline: ["next-auth"] } },
     coverage: {
       reporter: ["text", "json", "html"],
       exclude: [
