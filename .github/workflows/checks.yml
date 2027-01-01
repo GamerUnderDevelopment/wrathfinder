@@ -1,0 +1,41 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Tests, run: pnpm test run }
+          - { name: Lint, run: pnpm lint }
+          - { name: Type check, run: pnpm typecheck }
+          - { name: Build, run: pnpm build }
+    env:
+      # Placeholders so the app starts. No real database is reachable from here,
+      # so the database tests are skipped: run them locally with TEST_DATABASE_URL.
+      DATABASE_URL: postgresql://none:none@127.0.0.1:1/none
+      AUTH_SECRET: not-a-real-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: ${{ matrix.run }}

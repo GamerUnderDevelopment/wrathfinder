@@ -25,6 +25,8 @@ if (
 }
 process.env.DATABASE_URL =
   // Without a test database: an address that nothing answers on.
+  // Not `??`, because the variable can be set but empty.
+  // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
   TEST_DATABASE_URL || "postgresql://none:none@127.0.0.1:1/none";
 
 export default defineConfig({
