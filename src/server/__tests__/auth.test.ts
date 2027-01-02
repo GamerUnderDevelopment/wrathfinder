@@ -25,7 +25,9 @@ const cookiesFrom = (response: Response) =>
 /** Goes through a whole Discord sign-in, with Discord's replies faked. */
 const signIn = async (discordEmail: string | null) => {
   vi.stubGlobal("fetch", async (input: RequestInfo | URL) => {
-    const url = input instanceof Request ? input.url : input.toString();
+    const url = decodeURIComponent(
+      input instanceof Request ? input.url : input.toString(),
+    );
     if (url.includes("/oauth2/token")) {
       return Response.json({
         access_token: "plain-access-token",

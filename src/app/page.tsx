@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Navbar from "~/components/Navbar";
+import SignInButton from "~/components/SignInButton";
 
 export default function Home() {
   return (
@@ -18,12 +19,7 @@ export default function Home() {
         >
           Sign up
         </Link> */}
-        <Link
-          href="/api/auth/signin"
-          className="border-primary text-primary font-display hover:bg-primary hover:text-primary-foreground rounded border px-8 py-3 text-4xl transition-colors"
-        >
-          Sign in
-        </Link>
+        <SignInButton />
       </main>
     </>
   );
