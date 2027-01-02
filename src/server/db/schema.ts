@@ -61,5 +61,5 @@ export const characters = pgTable("characters", {
   status: characterStatusEnum("status").notNull().default("active"),
   ownerUserId: text("owner_user_id").references(() => users.id),
   createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().$onUpdate(() => new Date()).notNull(),
 });
