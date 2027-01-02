@@ -11,7 +11,8 @@ type Props = {
   canEdit: boolean;
 };
 
-const titleStyle = "text-primary w-full text-3xl font-bold tracking-wide";
+const titleStyle = "text-primary text-3xl font-bold tracking-wide";
+const placeholder = "Name your character";
 
 const CharacterName = ({ canEdit, ...props }: Props) => {
   const [characterUuid, setCharacterUuid] = useState(props.characterUuid);
@@ -66,45 +67,62 @@ const CharacterName = ({ canEdit, ...props }: Props) => {
   };
 
   return (
-    <div className="flex flex-col gap-1">
-      <h1>
-        <input
-          aria-label="Character name"
-          aria-invalid={Boolean(error)}
-          aria-describedby="character-name-status"
-          placeholder="Name your character"
-          value={name}
-          maxLength={MAX_NAME_LENGTH}
-          autoComplete="off"
-          // Typing waits for the save, so two saves never overlap.
-          readOnly={saving}
-          onChange={(event) => change(event.target.value)}
-          onBlur={() => changed && void save()}
-          onKeyDown={(event) => {
-            if (event.key === "Enter") void save();
-            if (event.key === "Escape" && !saving) change(savedName);
-          }}
-          className={`${titleStyle} placeholder:text-muted-foreground hover:border-border focus:border-primary border-b-2 border-transparent bg-transparent outline-none`}
-        />
-      </h1>
-      <div id="character-name-status" className="font-ui min-h-5 text-sm">
-        {error ? (
-          <p role="alert" className="text-accent">
-            {error}
-          </p>
-        ) : (
-          <p role="status" className="text-muted-foreground">
-            {saving && "Saving…"}
-            {!saving && changed && "Press Enter to save"}
-            {!saving && !changed && justSaved && (
-              <span className="text-success font-semibold">
-                <span aria-hidden="true">✓ </span>
-                <span>Saved</span>
-              </span>
-            )}
-          </p>
-        )}
+    <div>
+      <div className="flex items-baseline gap-3">
+        <h1 className="relative min-w-0">
+          {/* Unseen copy of the name: it sizes the box, so the mark sits right after it. */}
+          <span
+            aria-hidden="true"
+            className={`${titleStyle} invisible block overflow-hidden border-b-2 pr-1 whitespace-pre`}
+          >
+            {name || placeholder}
+          </span>
+          <input
+            aria-label="Character name"
+            aria-invalid={Boolean(error)}
+            aria-describedby="character-name-status character-name-error"
+            placeholder={placeholder}
+            value={name}
+            maxLength={MAX_NAME_LENGTH}
+            autoComplete="off"
+            // Typing waits for the save, so two saves never overlap.
+            readOnly={saving}
+            onChange={(event) => change(event.target.value)}
+            onBlur={() => changed && void save()}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") void save();
+              if (event.key === "Escape" && !saving) change(savedName);
+            }}
+            className={`${titleStyle} placeholder:text-muted-foreground hover:border-border focus:border-primary absolute inset-0 w-full border-b-2 border-transparent bg-transparent outline-none`}
+          />
+        </h1>
+        <p
+          id="character-name-status"
+          role="status"
+          className="font-ui text-muted-foreground shrink-0 text-sm"
+        >
+          {saving && "Saving…"}
+          {!saving && !error && changed && (
+            // Narrow screens need the room for the name.
+            <span className="hidden sm:inline">Press Enter to save</span>
+          )}
+          {!saving && !changed && justSaved && (
+            <span className="text-success font-semibold">
+              <span aria-hidden="true">✓ </span>
+              <span>Saved</span>
+            </span>
+          )}
+        </p>
       </div>
+      {error && (
+        <p
+          id="character-name-error"
+          role="alert"
+          className="font-ui text-accent mt-1 text-sm"
+        >
+          {error}
+        </p>
+      )}
     </div>
   );
 };
