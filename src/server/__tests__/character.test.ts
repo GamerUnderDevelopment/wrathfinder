@@ -1,9 +1,36 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it } from "vitest";
 import { eq } from "drizzle-orm";
+import { createCaller } from "~/server/api/root";
 import { db } from "~/server/db";
-import { characters } from "~/server/db/schema";
+import { characters, users } from "~/server/db/schema";
 import { characterRepository } from "~/server/db/character";
+
+type Session = Parameters<typeof createCaller>[0] extends infer C
+  ? C extends { session: infer S }
+    ? S
+    : never
+  : never;
+
+const callerFor = (userId?: string) =>
+  createCaller({
+    db,
+    headers: new Headers(),
+    session: userId ? ({ user: { id: userId } } as Session) : null,
+  });
+
+// These are turned away before the database is reached, so they always run.
+describe("Character name rules", () => {
+  it.each([
+    ["empty", ""],
+    ["only spaces", "   "],
+    ["longer than 128 characters", "a".repeat(129)],
+  ])("should refuse a name that is %s", async (_, name) => {
+    await expect(callerFor().character.create({ name })).rejects.toMatchObject({
+      code: "BAD_REQUEST",
+    });
+  });
+});
 
 // Deletes every character, so it needs its own database: see vitest.config.ts.
 describe.skipIf(!process.env.TEST_DATABASE_URL)("Character", () => {
@@ -49,5 +76,49 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)("Character", () => {
       .returning();
 
     expect(renamed?.updatedAt.getFullYear()).toBeGreaterThan(2020);
+  });
+
+  describe("through the API", () => {
+    const userId = "character-test-user";
+
+    afterEach(async () => {
+      await db.delete(characters);
+      await db.delete(users).where(eq(users.id, userId));
+    });
+
+    it("should save a character that can be opened again", async () => {
+      const caller = callerFor();
+      const { characterUuid } = await caller.character.create({
+        name: "  Aldric  ",
+      });
+      expect(await caller.character.byUuid({ characterUuid })).toEqual({
+        characterUuid,
+        name: "Aldric",
+      });
+    });
+
+    it("should find nothing for an unknown character", async () => {
+      const found = await callerFor().character.byUuid({
+        characterUuid: "not-a-character",
+      });
+      expect(found).toBeNull();
+    });
+
+    it("should have no owner when signed out", async () => {
+      await callerFor().character.create({ name: "Aldric" });
+      const [saved] = await db.select().from(characters);
+      expect(saved?.ownerUserId).toBeNull();
+    });
+
+    it("should belong to the player who is signed in", async () => {
+      await db.insert(users).values({
+        id: userId,
+        name: "Test Player",
+        email: "character-test@example.com",
+      });
+      await callerFor(userId).character.create({ name: "Aldric" });
+      const [saved] = await db.select().from(characters);
+      expect(saved?.ownerUserId).toBe(userId);
+    });
   });
 });
