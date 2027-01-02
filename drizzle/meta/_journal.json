@@ -8,6 +8,20 @@
       "when": 1778447478178,
       "tag": "0000_rare_vanisher",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798856428067,
+      "tag": "0001_remove_old_sign_in_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798856429292,
+      "tag": "0002_add_better_auth_tables",
+      "breakpoints": true
     }
   ]
 }

@@ -196,7 +196,7 @@ Begin with **Phase 1, Story 1: Character Creation Form**
 First task should be:
 
 1. Initialize Next.js project with TypeScript + Tailwind ✓
-2. Set up Jest + React Testing Library ✓
+2. Set up Vitest + React Testing Library ✓
 3. Create basic character data types
 4. Write tests for character creation
 5. Build React form component

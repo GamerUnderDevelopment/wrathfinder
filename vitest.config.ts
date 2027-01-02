@@ -21,10 +21,14 @@ if (
   DATABASE_URL &&
   sameDatabase(TEST_DATABASE_URL, DATABASE_URL)
 ) {
-  throw new Error("TEST_DATABASE_URL points at the same database as DATABASE_URL");
+  throw new Error(
+    "TEST_DATABASE_URL points at the same database as DATABASE_URL",
+  );
 }
 process.env.DATABASE_URL =
   // Without a test database: an address that nothing answers on.
+  // Not `??`, because the variable can be set but empty.
+  // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
   TEST_DATABASE_URL || "postgresql://none:none@127.0.0.1:1/none";
 
 export default defineConfig({
@@ -33,17 +37,9 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
-    environmentMatchGlobs: [
-      ["src/server/**", "node"],
-    ],
     coverage: {
       reporter: ["text", "json", "html"],
-      exclude: [
-        "node_modules/",
-        "src/test/",
-        "*.config.*",
-        "src/env.js",
-      ],
+      exclude: ["node_modules/", "src/test/", "*.config.*", "src/env.js"],
       thresholds: {
         lines: 70,
         functions: 70,
