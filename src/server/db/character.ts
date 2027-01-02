@@ -30,4 +30,11 @@ export const characterRepository = {
 
     return character ?? null;
   },
+
+  rename: async (characterUuid: string, name: string) => {
+    await db
+      .update(characters)
+      .set({ name })
+      .where(eq(characters.characterUuid, characterUuid));
+  },
 };

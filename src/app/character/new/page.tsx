@@ -1,14 +1,5 @@
-import Navbar from "~/components/Navbar";
-import CharacterName from "~/components/CharacterName";
+import CharacterSheet from "~/components/CharacterSheet";
 
 export default function NewCharacterPage() {
-  return (
-    <>
-      <Navbar />
-      <main className="flex flex-col items-center gap-8 px-6 py-16">
-        <h1 className="text-4xl">New Character</h1>
-        <CharacterName canEdit />
-      </main>
-    </>
-  );
+  return <CharacterSheet canEdit />;
 }

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import Navbar from "~/components/Navbar";
+import CharacterSheet from "~/components/CharacterSheet";
 import { api } from "~/trpc/server";
 
 export default async function CharacterPage({
@@ -12,11 +12,10 @@ export default async function CharacterPage({
   if (!character) notFound();
 
   return (
-    <>
-      <Navbar />
-      <main className="flex flex-col items-center px-6 py-16">
-        <h1 className="max-w-full text-4xl break-words">{character.name}</h1>
-      </main>
-    </>
+    <CharacterSheet
+      characterUuid={character.characterUuid}
+      savedName={character.name}
+      canEdit={character.canEdit}
+    />
   );
 }
