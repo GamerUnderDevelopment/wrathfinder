@@ -4,7 +4,10 @@ import { env } from "~/env";
 import * as schema from "./db/schema";
 
 const pool = new Pool({
-  connectionString: env.DATABASE_URL.replace("sslmode=require", "sslmode=verify-full"),
+  connectionString: env.DATABASE_URL.replace(
+    "sslmode=require",
+    "sslmode=verify-full",
+  ),
   ssl: {
     rejectUnauthorized: true,
   },

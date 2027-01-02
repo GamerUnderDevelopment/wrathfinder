@@ -3,12 +3,7 @@ import { betterAuth } from "better-auth";
 
 import { env } from "~/env";
 import { db } from "~/server/db";
-import {
-  accounts,
-  sessions,
-  users,
-  verifications,
-} from "~/server/db/schema";
+import { accounts, sessions, users, verifications } from "~/server/db/schema";
 
 /** The site's own address, which Discord sends players back to. */
 const getBaseUrl = () => {
