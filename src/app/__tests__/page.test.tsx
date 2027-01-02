@@ -20,7 +20,7 @@ describe("Landing Page /", () => {
   });
   it("should render a call to action to sign in", () => {
     render(<Home />);
-    const cta = screen.getByRole("link", { name: /sign in/i });
+    const cta = screen.getByRole("button", { name: /sign in/i });
     expect(cta).toBeInTheDocument();
   });
 });
