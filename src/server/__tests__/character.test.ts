@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { eq } from "drizzle-orm";
 import { createCaller } from "~/server/api/root";
 import { db } from "~/server/db";
@@ -26,9 +26,12 @@ describe("Character name rules", () => {
     ["only spaces", "   "],
     ["longer than 128 characters", "a".repeat(129)],
   ])("should refuse a name that is %s", async (_, name) => {
-    await expect(callerFor().character.create({ name })).rejects.toMatchObject({
-      code: "BAD_REQUEST",
-    });
+    const { character } = callerFor();
+    const refused = { code: "BAD_REQUEST" };
+    await expect(character.create({ name })).rejects.toMatchObject(refused);
+    await expect(
+      character.rename({ characterUuid: "any", name }),
+    ).rejects.toMatchObject(refused);
   });
 });
 
@@ -94,6 +97,7 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)("Character", () => {
       expect(await caller.character.byUuid({ characterUuid })).toEqual({
         characterUuid,
         name: "Aldric",
+        canEdit: true,
       });
     });
 
@@ -110,15 +114,65 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)("Character", () => {
       expect(saved?.ownerUserId).toBeNull();
     });
 
-    it("should belong to the player who is signed in", async () => {
-      await db.insert(users).values({
-        id: userId,
-        name: "Test Player",
-        email: "character-test@example.com",
+    it("should let anyone rename a character with no owner", async () => {
+      const caller = callerFor();
+      const { characterUuid } = await caller.character.create({
+        name: "Aldric",
       });
-      await callerFor(userId).character.create({ name: "Aldric" });
-      const [saved] = await db.select().from(characters);
-      expect(saved?.ownerUserId).toBe(userId);
+      await caller.character.rename({ characterUuid, name: " Seelah " });
+      const found = await caller.character.byUuid({ characterUuid });
+      expect(found?.name).toBe("Seelah");
+    });
+
+    it("should refuse to rename an unknown character", async () => {
+      await expect(
+        callerFor().character.rename({ characterUuid: "nope", name: "Aldric" }),
+      ).rejects.toMatchObject({ code: "NOT_FOUND" });
+    });
+
+    describe("when made by a signed-in player", () => {
+      let characterUuid: string;
+
+      beforeEach(async () => {
+        await db.insert(users).values({
+          id: userId,
+          name: "Test Player",
+          email: "character-test@example.com",
+        });
+        ({ characterUuid } = await callerFor(userId).character.create({
+          name: "Aldric",
+        }));
+      });
+
+      it("should belong to that player", async () => {
+        const [saved] = await db.select().from(characters);
+        expect(saved?.ownerUserId).toBe(userId);
+      });
+
+      it("should let that player rename it", async () => {
+        const caller = callerFor(userId);
+        await caller.character.rename({ characterUuid, name: "Seelah" });
+        expect(await caller.character.byUuid({ characterUuid })).toEqual({
+          characterUuid,
+          name: "Seelah",
+          canEdit: true,
+        });
+      });
+
+      it.each([
+        ["signed out", undefined],
+        ["someone else", "another-user"],
+      ])("should not let them rename it when %s", async (_, otherId) => {
+        const caller = callerFor(otherId);
+        await expect(
+          caller.character.rename({ characterUuid, name: "Stolen" }),
+        ).rejects.toMatchObject({ code: "FORBIDDEN" });
+        expect(await caller.character.byUuid({ characterUuid })).toEqual({
+          characterUuid,
+          name: "Aldric",
+          canEdit: false,
+        });
+      });
     });
   });
 });
