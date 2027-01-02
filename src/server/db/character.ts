@@ -8,7 +8,9 @@ export const characterRepository = {
       .values({ name })
       .returning();
 
-    if (!character) { throw new Error("Failed to create character") };
+    if (!character) {
+      throw new Error("Failed to create character");
+    }
 
     return character;
   },

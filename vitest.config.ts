@@ -21,7 +21,9 @@ if (
   DATABASE_URL &&
   sameDatabase(TEST_DATABASE_URL, DATABASE_URL)
 ) {
-  throw new Error("TEST_DATABASE_URL points at the same database as DATABASE_URL");
+  throw new Error(
+    "TEST_DATABASE_URL points at the same database as DATABASE_URL",
+  );
 }
 process.env.DATABASE_URL =
   // Without a test database: an address that nothing answers on.
@@ -37,12 +39,7 @@ export default defineConfig({
     setupFiles: ["./src/test/setup.ts"],
     coverage: {
       reporter: ["text", "json", "html"],
-      exclude: [
-        "node_modules/",
-        "src/test/",
-        "*.config.*",
-        "src/env.js",
-      ],
+      exclude: ["node_modules/", "src/test/", "*.config.*", "src/env.js"],
       thresholds: {
         lines: 70,
         functions: 70,

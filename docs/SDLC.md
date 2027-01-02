@@ -8,7 +8,7 @@
 - **Test layers:**
   - **Unit tests:** Game logic, calculations, character mechanics (Vitest)
   - **Component tests:** React component behavior and rendering (React Testing Library)
-  - **Integration tests:** API routes, database interactions (supertest or similar)
+  - **Integration tests:** API routes, database interactions (Vitest, against the test database)
 - **Test coverage minimum:** 80% for business logic, 70% overall
 - **Red-Green-Refactor cycle:**
   1. Write failing test
@@ -217,8 +217,7 @@ src/
 
 - **ESLint:** Enforces code quality, TypeScript best practices
 - **Prettier:** Auto-formats code on save
-- **Pre-commit hooks:** Run tests and linting before commit (husky)
-- Run checks: `pnpm lint` and `pnpm format`
+- Run checks: `pnpm lint` and `pnpm format:check` (`pnpm format:write` fixes formatting)
 
 ## Project Structure
 
@@ -250,8 +249,7 @@ wrathfinder/
 |   └── DEVELOPMENT.md
 ├── package.json
 ├── tsconfig.json
-├── next.config.ts
-├── tailwind.config.ts
+├── next.config.js
 ├── vitest.config.ts
 └── prettier.config.js
 ```
@@ -396,14 +394,13 @@ A ticket is done when:
 
 ### Checks Run on Every PR
 
-1. **Tests:** `pnpm test`
+1. **Tests:** `pnpm test run`
 2. **Linting:** `pnpm lint`
-3. **Type check:** `pnpm type-check`
+3. **Type check:** `pnpm typecheck`
 4. **Build:** `pnpm build`
 
-### Local Pre-Commit Checks
-
-Install husky + lint-staged for automatic checks before commit.
+The database tests are skipped there, so run the tests locally too. See
+[DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Key Takeaways
 

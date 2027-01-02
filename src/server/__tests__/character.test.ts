@@ -12,7 +12,9 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)("Character", () => {
   });
 
   it("should create a character with a name", async () => {
-    const character = await characterRepository.create({ name: "Test Character" });
+    const character = await characterRepository.create({
+      name: "Test Character",
+    });
     expect(character).toHaveProperty("id");
     expect(character.name).toBe("Test Character");
   });
@@ -20,7 +22,7 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)("Character", () => {
     const character = await characterRepository.create({ name: "Aldric" });
     expect(character.characterUuid).toBeDefined();
     expect(character.characterUuid).toMatch(
-      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,
     );
   });
   it("should default status to active", async () => {
