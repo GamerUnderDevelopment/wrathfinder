@@ -1,7 +1,7 @@
 import { describe, it } from "vitest";
 
 describe("RootLayout", () => {
-  // Layout cannot be unit tested in jsdom due to NextAuth/TRPC server dependencies.
+  // Layout cannot be unit tested in jsdom due to auth and tRPC server dependencies.
   // Navbar mounting verified by visual inspection on deployment.
   it.skip("should render the navigation bar", () => {
     // render(<RootLayout>{null}</RootLayout>);
