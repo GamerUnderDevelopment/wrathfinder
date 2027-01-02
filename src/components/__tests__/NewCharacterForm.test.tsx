@@ -1,6 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { initTRPC } from "@trpc/server";
+import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
+import SuperJSON from "superjson";
 import { TRPCReactProvider } from "~/trpc/react";
 import NewCharacterForm from "../NewCharacterForm";
 
@@ -8,6 +11,17 @@ const push = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
 
 const fetchMock = vi.fn<typeof fetch>();
+
+/** A stand-in for the real API, so replies arrive in tRPC's own format. */
+const t = initTRPC.create({
+  transformer: SuperJSON,
+  allowOutsideOfServer: true,
+});
+const fakeApi = t.router({
+  character: t.router({
+    create: t.procedure.mutation(() => ({ characterUuid: "abc" })),
+  }),
+});
 
 const save = async (name: string) => {
   render(
@@ -36,8 +50,12 @@ describe("NewCharacterForm", () => {
   );
 
   it("should open the character sheet after saving", async () => {
-    fetchMock.mockResolvedValue(
-      Response.json([{ result: { data: { json: { characterUuid: "abc" } } } }]),
+    fetchMock.mockImplementation((input, init) =>
+      fetchRequestHandler({
+        endpoint: "/api/trpc",
+        req: new Request(input, { ...init, signal: null }),
+        router: fakeApi,
+      }),
     );
     await save("Aldric");
     await vi.waitFor(() => expect(push).toHaveBeenCalledWith("/character/abc"));
